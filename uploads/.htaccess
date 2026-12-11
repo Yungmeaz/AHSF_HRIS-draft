@@ -1,0 +1,12 @@
+# Deny all direct access to uploaded files
+# Files should only be served through PHP scripts after authentication checks
+
+<FilesMatch ".*">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Alternative modern syntax (Apache 2.4+)
+# <RequireAll>
+#     Require all denied
+# </RequireAll>

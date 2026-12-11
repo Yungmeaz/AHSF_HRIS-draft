@@ -1,0 +1,423 @@
+:root {
+    --primary: #123b8f;
+    --primary-dark: #071d55;
+    --secondary: #168ce0;
+    --white: #ffffff;
+    --background: #f4f7fc;
+    --text: #172b55;
+    --muted: #64748b;
+    --border: #cbd7e8;
+    --shadow: 0 15px 45px rgba(7, 29, 85, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* MAIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+}
+
+/* COMPANY HEADER */
+
+.company-header {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px 5%;
+    background: var(--white);
+    border-bottom: 5px solid var(--primary);
+}
+
+.company-brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.company-logo {
+    width: 180px;
+    height: 100px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.company-name {
+    color: var(--primary-dark);
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.company-subtitle {
+    color: var(--primary);
+    font-size: 16px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+.company-slogan {
+    color: var(--primary);
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.company-socials {
+    color: var(--white);
+    background: var(--primary-dark);
+    padding: 20px;
+    border-radius: 12px;
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+/* MAIN CONTENT */
+
+.login-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 570px;
+}
+
+/* LEFT BRANDING PANEL */
+
+.brand-panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 65px 8%;
+    color: var(--white);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(7, 29, 85, 0.98),
+            rgba(18, 59, 143, 0.94)
+        );
+}
+
+.brand-panel::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -180px;
+    top: -170px;
+    border: 55px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+}
+
+.brand-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-icon {
+    font-size: 42px;
+    margin-bottom: 25px;
+}
+
+.brand-heading {
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.25;
+    margin-bottom: 25px;
+}
+
+.brand-heading span {
+    color: #55c4ff;
+}
+
+.brand-divider {
+    width: 65px;
+    height: 5px;
+    background: #55c4ff;
+    margin-bottom: 25px;
+    border: none;
+}
+
+.brand-company {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.brand-description {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #e2eaf8;
+    max-width: 500px;
+}
+
+.brand-footer-slogan {
+    margin-top: 40px;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+    color: #c8d9f7;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.form-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 8%;
+    background: var(--white);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 540px;
+}
+
+.portal-label {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.login-title {
+    color: var(--primary-dark);
+    font-size: clamp(30px, 3vw, 42px);
+    margin-bottom: 20px;
+}
+
+.login-description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--primary-dark);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 58px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 4px rgba(22, 140, 224, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* PASSWORD AND OTHER LINKS */
+
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin: -10px 0 25px;
+}
+
+.forgot-password {
+    color: var(--primary);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* SIGN-IN BUTTON */
+
+.login-button {
+    width: 100%;
+    min-height: 60px;
+    padding: 16px;
+    color: var(--white);
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.login-button:hover {
+    background: var(--primary-dark);
+}
+
+.login-button:active {
+    transform: scale(0.99);
+}
+
+/* ERROR AND SUCCESS MESSAGES */
+
+.alert {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.alert-error {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.alert-success {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+/* COMPANY CONTACT FOOTER */
+
+.company-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 28px 5%;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    color: var(--primary-dark);
+    font-size: 14px;
+}
+
+.footer-item {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.footer-item strong {
+    color: var(--primary);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .company-header {
+        padding: 20px 4%;
+    }
+
+    .company-socials {
+        display: none;
+    }
+
+    .login-content {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        padding: 45px 8%;
+        min-height: 350px;
+    }
+
+    .form-panel {
+        padding: 50px 7%;
+    }
+
+    .company-footer {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .company-header {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .company-brand {
+        gap: 12px;
+    }
+
+    .company-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    .company-name {
+        font-size: 17px;
+    }
+
+    .company-subtitle {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .company-slogan {
+        font-size: 13px;
+    }
+
+    .brand-panel {
+        padding: 35px 25px;
+    }
+
+    .brand-heading {
+        font-size: 30px;
+    }
+
+    .brand-description {
+        font-size: 14px;
+    }
+
+    .form-panel {
+        padding: 40px 22px;
+    }
+
+    .login-title {
+        font-size: 30px;
+    }
+
+    .company-footer {
+        padding: 25px 20px;
+        font-size: 12px;
+    }
+}

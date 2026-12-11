@@ -1,0 +1,3 @@
+# Uploads directory
+# This folder is protected by .htaccess
+# Place .gitkeep so the empty folder is tracked by Git

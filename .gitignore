@@ -1,0 +1,36 @@
+# PHP
+*.log
+*.cache
+
+# Composer
+/vendor/
+composer.lock
+
+# Environment / Config
+.env
+.env.local
+config/db.php
+!config/db.example.php
+
+# Uploads (keep folder, ignore contents)
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# OS
+*.bak
+*.tmp
+*~
+
+# Database dumps
+*.sql.gz
+*.sql.zip
+backup/
